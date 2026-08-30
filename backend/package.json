@@ -1,0 +1,20 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "A custom car infotainment system built as a personal hardware and software project. The system is designed to bring together navigation, media, vehicle information, and other in-car functionality in a custom interface. I'm exploring the project as an opportunity to work with embedded systems, hardware integration, UI development, and the communication between software and a vehicle's electronics.",
+  "homepage": "https://github.com/devomid/infotainment-system#readme",
+  "bugs": {
+    "url": "https://github.com/devomid/infotainment-system/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devomid/infotainment-system.git"
+  },
+  "license": "MIT",
+  "author": "devomid",
+  "type": "server.js",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
