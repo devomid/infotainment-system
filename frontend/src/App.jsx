@@ -13,6 +13,7 @@ import BottomBar from './components/bottomBar/BottomBar'
 import SnackbarHost from './providers/snakbarHost'
 import ScreenFxHost from './providers/screenFxHost'
 import Media from './pages/media/media'
+import Climate from './pages/climate/Climate'
 
 function App() {
 
@@ -30,6 +31,7 @@ function App() {
           <Route path='/med' element={<Media />} />
           <Route path='/cam' element={<Camera />} />
           <Route path='/vc' element={<Vehicle />} />
+          <Route path='/climate' element={<Climate />} />
         </Routes>
         <BottomBar />
         <SnackbarHost/>

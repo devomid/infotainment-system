@@ -1,5 +1,7 @@
 import { Box } from "@mui/joy";
 import usePlayerStore from "../../store/usePlayerStore";
+import usePageDetectStore from '../../store/usePagedetectStore';
+import { useEffect } from 'react';
 
 export default function MusicLibrary() {
     const setPlaylist = usePlayerStore((s) => s.setPlaylist);
@@ -7,6 +9,12 @@ export default function MusicLibrary() {
     const playTrack = usePlayerStore((s) => s.playTrack);
     const grouped = usePlayerStore((s) => s.grouped);
     
+    const pageIs = usePageDetectStore((s) => s.pageIs);
+    const setPageIs = usePageDetectStore((s) => s.setPageIs);
+
+    useEffect(() => {
+        setPageIs("library");
+    }, [setPageIs]);    
     const handleFiles = (e) => {
         const files = e.target.files;
 

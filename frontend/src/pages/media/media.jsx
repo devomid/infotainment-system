@@ -4,13 +4,20 @@ import Player from "./player";
 import MusicLibrary from "./musicLibrary";
 import usePlayerStore from "../../store/usePlayerStore";
 import LibraryBtn from "../../components/media/libraryBtn";
+import usePageDetectStore from "../../store/usePagedetectStore";
+import { useEffect } from 'react';
 
 
 const MotionBox = motion(Box);
 
 const Media = () => {
     const mediaScreen = usePlayerStore((s) => s.mediaScreen);
+    const pageIs = usePageDetectStore((s) => s.pageIs);
+    const setPageIs = usePageDetectStore((s) => s.setPageIs);
 
+    useEffect(() => {
+        setPageIs("media");
+    }, [setPageIs]);
     return (
         <Box sx={{ width: "100%", height: "100%", position: "relative" }}>
             <LibraryBtn />

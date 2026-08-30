@@ -7,8 +7,8 @@ const useUIStore = create((set) => ({
     quickControlBtnShow: true,
     setQuickControlBtnShow: (v) => set({ quickControlBtnShow: v }),
 
-    // isAnimating: false,
-    // setAnimating: (v) => set({ isAnimating: v }),
+    isSplitScreen: false,
+    setIsSplitScreen: (v) => set({ isSplitScreen: v }),
 }));
 
 export default useUIStore;

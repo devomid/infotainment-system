@@ -1,8 +1,16 @@
 import { Box } from "@mui/joy";
 import PlayerControls from "../../components/media/playerControls";
 import Playlist from "../../components/media/playlist";
+import usePageDetectStore from '../../store/usePagedetectStore';
+import { useEffect } from 'react';
 
 const Player = () => {
+  const pageIs = usePageDetectStore((s) => s.pageIs);
+  const setPageIs = usePageDetectStore((s) => s.setPageIs);
+
+  useEffect(() => {
+    setPageIs("player");
+  }, [setPageIs]);
   return (
     <Box
       sx={{

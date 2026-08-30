@@ -3,6 +3,7 @@ import { Box } from "@mui/joy";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import LoadingScreen from "./loadingScreen";
+import usePageDetectStore from '../../store/usePagedetectStore';
 
 maplibregl.setRTLTextPlugin(
     "https://unpkg.com/@mapbox/mapbox-gl-rtl-text/dist/mapbox-gl-rtl-text.js",
@@ -10,6 +11,13 @@ maplibregl.setRTLTextPlugin(
 );
 
 export default function Navigation({ focus }) {
+    const pageIs = usePageDetectStore((s) => s.pageIs);
+    const setPageIs = usePageDetectStore((s) => s.setPageIs);
+
+    useEffect(() => {
+        setPageIs("nav");
+    }, [setPageIs]);
+
     const mapContainer = useRef(null);
     const map = useRef(null);
     const markerRef = useRef(null);

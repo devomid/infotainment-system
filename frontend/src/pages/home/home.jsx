@@ -1,13 +1,18 @@
 import { Box } from "@mui/joy";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import DesktopSlider from "../../components/home/desktopSlider";
 import WidgetsBar from "../../components/widgets/widgetsBar";
 import useDesktopStore from "../../store/useDesktopStore";
 import { desktopRegistry } from '../../data/desktops';
+import usePageDetectStore from "../../store/usePagedetectStore";
+import useUIStore from "../../store/useUiStore";
 
 function Home() {
     const order = useDesktopStore((s) => s.order);
     const setOrder = useDesktopStore((s) => s.setOrder);
+    const pageIs = usePageDetectStore((s) => s.pageIs);
+    const setPageIs = usePageDetectStore((s) => s.setPageIs);
+    const setIsSplitScreen = useUIStore((s) => s.setIsSplitScreen);
 
     const isValidOrder = Array.isArray(order) && order.length > 0;
     const safeOrder = isValidOrder ? order : [];
@@ -29,6 +34,19 @@ function Home() {
     function handleDoubleClick(side) {
         setFocus((prev) => (prev === side ? null : side));
     }
+
+    useEffect(() => {
+        setPageIs("home");
+
+    }, [setPageIs]);
+
+    useEffect(() => {
+        setIsSplitScreen(true);
+
+        return () => {
+            setIsSplitScreen(false);
+        };
+    }, );
 
     return (
         <Box

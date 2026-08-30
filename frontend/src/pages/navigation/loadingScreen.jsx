@@ -5,6 +5,7 @@ import CircularProgress from '@mui/joy/CircularProgress';
 
 
 function LoadingScreen() {
+    
     return (
         <Box
             sx={{
